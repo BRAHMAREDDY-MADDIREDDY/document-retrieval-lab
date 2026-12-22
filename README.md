@@ -26,6 +26,10 @@ The first command returns D04 and the source passage about restoring deleted fil
 2. Compare token-level TF-IDF cosine similarity against the same algorithm with an explicit synonym map (e.g. *erased* → *deleted*).
 3. Return the top source verbatim with its document ID and score, or abstain if the score is below 0.20. Scores are similarity values, not confidence probabilities.
 
+## Evaluation data integrity
+
+Before indexing, the Python CLI checks that each document has a unique non-blank ID, title and text. Evaluation questions must be non-blank; their `expected` labels must be unique IDs present in the indexed corpus (an empty list still denotes an unanswerable question). Malformed inputs exit with a validation error rather than producing misleading metrics. Unit tests cover duplicate and malformed records, invalid expected labels, and the original demo scores.
+
 ## Reproduced demo results
 | Mode | Hit@3 | MRR@3 | Abstention on unanswerable |
 | --- | ---: | ---: | ---: |
