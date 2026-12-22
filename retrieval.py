@@ -24,6 +24,52 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+def validate_documents(docs):
+    """Reject malformed records before constructing an ambiguous search index."""
+    if not isinstance(docs, list) or not docs:
+        raise ValueError("Corpus must be a non-empty list of documents")
+    ids = set()
+    for position, doc in enumerate(docs, 1):
+        if not isinstance(doc, dict):
+            raise ValueError(f"Document {position} must be an object")
+        for field in ("id", "title", "text"):
+            value = doc.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Document {position} requires a non-empty {field}")
+        identifier = doc["id"]
+        if identifier != identifier.strip():
+            raise ValueError(f"Document {position} ID must not have surrounding whitespace")
+        if identifier in ids:
+            raise ValueError(f"Duplicate document ID: {identifier}")
+        ids.add(identifier)
+    return ids
+
+
+def validate_cases(cases, document_ids):
+    """Validate benchmark labels so typos cannot silently depress recall."""
+    if not isinstance(cases, list):
+        raise ValueError("Evaluation cases must be a list")
+    for position, case in enumerate(cases, 1):
+        if not isinstance(case, dict):
+            raise ValueError(f"Evaluation case {position} must be an object")
+        question = case.get("question")
+        if not isinstance(question, str) or not question.strip():
+            raise ValueError(f"Evaluation case {position} requires a non-empty question")
+        expected = case.get("expected")
+        if not isinstance(expected, list) or any(
+            not isinstance(identifier, str) or not identifier.strip()
+            for identifier in expected
+        ):
+            raise ValueError(f"Evaluation case {position} expected must be a list of IDs")
+        if len(set(expected)) != len(expected):
+            raise ValueError(f"Evaluation case {position} has duplicate expected IDs")
+        for identifier in expected:
+            if identifier not in document_ids:
+                raise ValueError(
+                    f"Evaluation case {position} references unknown document ID: {identifier}"
+                )
+
+
 def counts(content, mode):
     tokens = re.findall(r"[a-z0-9]+", content.lower())
     return Counter(ALIASES.get(token, token) if mode == "concept" else token
@@ -34,6 +80,7 @@ class Search:
     def __init__(self, docs, mode="concept"):
         if mode not in {"lexical", "concept"}:
             raise ValueError("Unknown search mode")
+        self.document_ids = validate_documents(docs)
         self.docs, self.mode = docs, mode
         counters = [counts(doc["title"] + " " + doc["text"], mode) for doc in docs]
         document_freq = Counter(term for terms in counters for term in terms)
@@ -65,6 +112,7 @@ class Search:
 
 
 def evaluate(engine, cases):
+    validate_cases(cases, engine.document_ids)
     n = hits = reciprocal = abstained = unanswerable = 0
     details = []
     for case in cases:
@@ -96,15 +144,18 @@ def main():
     ev = cmd.add_parser("eval")
     ev.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    docs = load("docs.json")
-    if args.command == "ask":
-        result = Search(docs, args.mode).answer(args.question)
-    else:
-        cases = load("eval.json")
-        result = {mode: evaluate(Search(docs, mode), cases) for mode in ("lexical", "concept")}
-        if not args.details:
-            for metrics in result.values():
-                metrics.pop("cases")
+    try:
+        docs = load("docs.json")
+        if args.command == "ask":
+            result = Search(docs, args.mode).answer(args.question)
+        else:
+            cases = load("eval.json")
+            result = {mode: evaluate(Search(docs, mode), cases) for mode in ("lexical", "concept")}
+            if not args.details:
+                for metrics in result.values():
+                    metrics.pop("cases")
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"validation error: {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
