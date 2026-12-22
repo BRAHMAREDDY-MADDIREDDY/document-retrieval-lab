@@ -1,4 +1,6 @@
 # Document Retrieval Lab
+
+[![Python tests](https://github.com/BRAHMAREDDY-MADDIREDDY/document-retrieval-lab/workflows/Python%20tests/badge.svg?branch=main&event=push)](https://github.com/BRAHMAREDDY-MADDIREDDY/document-retrieval-lab/actions/workflows/tests.yml)
 **AI-assisted prototype** · Python standard library only · Runs offline
 
 Compare two retrieval strategies on fictional workplace policies, then retrieve a cited passage or abstain when the top match is weak. This is a semantic-search and evaluation demo, not a generative RAG system: it does not call an LLM or synthesize answers.
