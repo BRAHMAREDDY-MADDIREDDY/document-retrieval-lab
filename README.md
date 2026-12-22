@@ -7,7 +7,7 @@ Compare two retrieval strategies on fictional workplace policies, then retrieve 
 
 ## Interactive demo
 
-[Try the document retrieval demo](https://brahma-reddy-data-ai.placidember65.chatgpt.site/#retrieval). This browser-local JavaScript implementation mirrors the published Python retrieval logic and synthetic corpus. It uses no LLM, account or external model service.
+[Try the document retrieval demo](https://brahmareddy-maddireddy.github.io/#retrieval). This browser-local JavaScript implementation mirrors the published Python retrieval logic and synthetic corpus. It uses no LLM, account or external model service.
 
 ## Quick start
 Requires Python 3.9+. No installation, accounts, API keys, or network access.
