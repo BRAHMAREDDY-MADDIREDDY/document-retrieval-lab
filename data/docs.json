@@ -1,0 +1,10 @@
+[
+{"id":"D01","title":"Lost badge","text":"Report a lost badge to the fictional Northbridge service desk. A temporary pass is valid for one business day and must be returned at reception."},
+{"id":"D02","title":"Travel repayment","text":"Submit travel repayment claims with original receipts within 30 days of returning. The review queue checks payment amounts and signatures."},
+{"id":"D03","title":"Workspace reservation","text":"Reserve a meeting room up to 14 days ahead. Release the reservation if nobody has arrived within ten minutes."},
+{"id":"D04","title":"File recovery","text":"Deleted files can be recovered for seven days by contacting the service desk. Recovery after that retention period is not guaranteed."},
+{"id":"D05","title":"Planned maintenance","text":"Planned maintenance takes place on Tuesdays from 19:00 to 20:00. During that window the training portal is not guaranteed to be available."},
+{"id":"D06","title":"Training stipend","text":"The training stipend is limited to 200 credits per person per year. Approval must be obtained before registering for a course."},
+{"id":"D07","title":"Visitor access","text":"External guests must be signed in by their host at reception and escorted at all times. The visitor pass must be returned when leaving."},
+{"id":"D08","title":"Dataset refresh","text":"Training datasets are refreshed every Friday at 08:00. The previous dataset snapshot is kept until the next successful refresh."}
+]

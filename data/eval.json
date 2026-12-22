@@ -1,0 +1,14 @@
+[
+{"question":"How long is a temporary pass valid?","expected":["D01"]},
+{"question":"How do I replace a missing staff credential?","expected":["D01"]},
+{"question":"How long do I have to submit repayment claims?","expected":["D02"]},
+{"question":"What is the deadline to ask for reimbursement for a trip?","expected":["D02"]},
+{"question":"What is the limit for training course funding?","expected":["D06"]},
+{"question":"How far ahead can I book a conference venue?","expected":["D03"]},
+{"question":"Can an erased document be restored?","expected":["D04"]},
+{"question":"Who has to accompany a guest?","expected":["D07"]},
+{"question":"What day does scheduled downtime occur?","expected":["D05"]},
+{"question":"How frequently are training datasets refreshed?","expected":["D08"]},
+{"question":"What is the cafeteria lunch menu?","expected":[]},
+{"question":"Where can I park my bicycle?","expected":[]}
+]
